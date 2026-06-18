@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>周彩纯 (Caichun Zhou) - AI产品经理数字作品集</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -40;
+      }
+    }
+    .animate-flow-dash {
+      stroke-dasharray: 6 12;
+      animation: flowDash 3s linear infinite;
+    }
+    /* Hide scrollbars but keep functionality */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500/30 selection:text-emerald-300 relative overflow-x-hidden">
+
+  <!-- GLOW DECORATIONS -->
+  <div class="absolute top-0 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute top-1/3 right-10 w-[450px] h-[450px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-10 left-10 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center font-bold text-slate-950 shadow-lg shadow-emerald-500/20">
+          CC
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+            周彩纯 (Caichun Zhou)
+          </h1>
+          <p class="text-xs text-emerald-400 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            AI-First 产品经理 | 双985 硕士背景 | 数据驱动型架构设计
+          </p>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS -->
+      <nav class="flex flex-wrap bg-slate-900 p-1 rounded-xl border border-slate-800 gap-1" id="nav-tabs">
+        <button onclick="showTab('overview')" id="btn-overview" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 text-emerald-400 border border-emerald-500/30">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          <span>个人主页</span>
+        </button>
+        <button onclick="showTab('shoppilot')" id="btn-shoppilot" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 text-slate-400 hover:text-white border border-transparent">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" /></svg>
+          <span>3C 售前 Copilot</span>
+        </button>
+        <button onclick="showTab('nutrichat')" id="btn-nutrichat" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 text-slate-400 hover:text-white border border-transparent">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 22c1.25-3.87 3.53-6.4 6.84-7.58A15.35 15.35 0 0118 13c1.94-.03 3.65-.63 4-2.5.35-1.87-1.35-3.5-3.5-3.5-1.92 0-3.33.68-4.5 1.5-1.17.82-3.23 3.42-4 5.5" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c-1.33-1.6-2.67-4.13-2-7 .67-2.87 3-4 5-3 2 1 2.33 3.53 2 6" /></svg>
+          <span>NutriChat 助手</span>
+        </button>
+        <button onclick="showTab('mercury')" id="btn-mercury" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 text-slate-400 hover:text-white border border-transparent">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          <span>Mercury 阅读器</span>
+        </button>
+        <button onclick="showTab('insights')" id="btn-insights" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 text-slate-400 hover:text-white border border-transparent">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 2A2.5 2.5 0 0112 4.5v15a2.5 2.5 0 01-4.96-.44 2.5 2.5 0 010-3.12 3 3 0 010-4.88 2.5 2.5 0 010-3.12A2.5 2.5 0 019.5 2z" /><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 2A2.5 2.5 0 0012 4.5v15a2.5 2.5 0 004.96-.44 2.5 2.5 0 000-3.12 3 3 0 000-4.88 2.5 2.5 0 000-3.12A2.5 2.5 0 0014.5 2z" /></svg>
+          <span>Codex & AIGC 玩法</span>
+        </button>
+        <button onclick="showTab('sandbox')" id="btn-sandbox" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 text-slate-400 hover:text-white border border-transparent">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" /><line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" /><line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" /><line x1="1" y1="14" x2="7" y2="14" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="17" y1="16" x2="23" y2="16" /></svg>
+          <span>AI 评测沙盘</span>
+        </button>
+      </nav>
+
+      <!-- QUICK LINKS -->
+      <div class="flex gap-3 text-xs">
+        <a href="https://github.com/zhoucaichun" target="_blank" rel="noreferrer" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white transition-all">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.577.688.479C19.138 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" /></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="max-w-7xl mx-auto px-4 py-8 relative">
+
+    <!-- ==================== 1. OVERVIEW PAGE ==================== -->
+    <div id="tab-overview" class="tab-content space-y-6">
+      
+      <!-- HERO BIOGRAPHY BENTO -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Profile Main card -->
+        <div class="lg:col-span-2 bg-slate-900/60 backdrop-blur-md border border-slate-800 rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl"></div>
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="px-2.5 py-1 text-[10px] uppercase font-bold tracking-widest bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full">
+                ENTP / INTJ 核心标签
+              </span>
+              <span class="px-2.5 py-1 text-[10px] uppercase font-bold tracking-widest bg-purple-500/10 text-purple-400 border border-purple-500/20 rounded-full">
+                Vibe Coder | AI PM
+              </span>
+            </div>
+            
+            <h2 class="text-3xl font-extrabold text-white mb-3 tracking-tight">
+              用<span class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">产品思维与闭环数据</span>定义下一代 AI 体验
+            </h2>
+            <p class="text-slate-400 text-sm leading-relaxed max-w-xl mb-6">
+              华东师大大数据工程硕士，东南大学统计学学士。拥有极强的数据敏感度、复杂流程编排与工程全栈交付意识。
+              拒绝盲抽 Prompt 与写死 Demo，专注于基于分层指标、真实评测集以及 RAG / Agent 架构优化来打造高质量、高鲁棒性的 AI 产品。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 border-t border-slate-800/80 pt-6">
+            <div>
+              <div class="text-xs text-slate-500 mb-1">学研背景</div>
+              <div class="text-sm font-bold text-white">华东师大 硕士 (985)</div>
+              <div class="text-xs text-emerald-400/80">大数据技术与工程</div>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 mb-1">数理基石</div>
+              <div class="text-sm font-bold text-white">东南大学 本科 (985)</div>
+              <div class="text-xs text-cyan-400/80">统计学专业</div>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 mb-1">AI 迭代观</div>
+              <div class="text-sm font-bold text-white">人在回路 (HITL)</div>
+              <div class="text-xs text-purple-400/80">分层指标治理</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill DNA card -->
+        <div class="bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold tracking-wider text-slate-400 uppercase mb-4 flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3" /></svg>
+              <span>AI PM 技术栈基因</span>
+            </h3>
+            
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">LLM 敏捷编排 (Dify, Coze)</span>
+                  <span class="text-emerald-400 font-bold">95%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-emerald-500 to-cyan-500 h-full rounded-full" style="width: 95%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Codex 原型验证 (Vibe Coding)</span>
+                  <span class="text-emerald-400 font-bold">90%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-emerald-500 to-cyan-500 h-full rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">指标体系构建 & Badcase 评测</span>
+                  <span class="text-emerald-400 font-bold">92%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-emerald-500 to-cyan-500 h-full rounded-full" style="width: 92%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">产品架构设计 (FSM、MSCW)</span>
+                  <span class="text-emerald-400 font-bold">88%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-emerald-500 to-cyan-500 h-full rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 mt-4">
+            <div class="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-1">掌握的大模型技术体系</div>
+            <div class="flex flex-wrap gap-1">
+              <span class="bg-slate-950 text-slate-300 px-2 py-0.5 rounded text-[10px] border border-slate-800">Dify</span>
+              <span class="bg-slate-950 text-slate-300 px-2 py-0.5 rounded text-[10px] border border-slate-800">gpt</span>
+              <span class="bg-slate-950 text-slate-300 px-2 py-0.5 rounded text-[10px] border border-slate-800">claude</span>
+              <span class="bg-slate-950 text-slate-300 px-2 py-0.5 rounded text-[10px] border border-slate-800">gemini</span>
+              <span class="bg-slate-950 text-slate-300 px-2 py-0.5 rounded text-[10px] border border-slate-800">codex</span>
+              <span class="bg-slate-950 text-slate-300 px-2 py-0.5 rounded text-[10px] border border-slate-800">RAG / Rerank</span>
+              <span class="bg-slate-950 text-slate-300 px-2 py-0.5 rounded text-[10px] border border-slate-800">JSON Schema</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN THREE PROJECTS MATRICES -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <svg class="w-5 h-5 text-cyan-400 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+          <span>实战项目矩阵 (Bento Box Matrix)</span>
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- PROJECT 1: ShopPilot -->
+          <div class="group bg-slate-900/40 hover:bg-slate-900/80 border border-slate-800/80 hover:border-emerald-500/40 rounded-3xl p-6 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 group-hover:bg-emerald-500/10 rounded-full blur-xl transition-all"></div>
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="flex items-center gap-1.5 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" /></svg>
+                  <span>RAG + Chatflow</span>
+                </span>
+                <span class="text-[11px] text-slate-500">2026.01 - 2026.04</span>
+              </div>
+              <h4 onclick="showTab('shoppilot')" class="text-xl font-bold text-white mb-2 cursor-pointer hover:text-emerald-300 transition-colors">
+                ShopPilot 3C 售前导购 Copilot
+              </h4>
+              <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                跨境3C独立站高频、强参数、低容错客服场景。通过意图路由及槽位抽取，将AI core核心测试集评分从 31.9% 提升至 94.7%。
+              </p>
+            </div>
+            <div>
+              <div class="border-t border-slate-800/80 pt-4 mb-4">
+                <div class="text-[10px] text-slate-500 uppercase tracking-widest mb-2">项目硬核看点</div>
+                <div class="grid grid-cols-2 gap-2 text-center">
+                  <div class="bg-slate-950 p-2 rounded-lg border border-slate-800/60">
+                    <div class="text-emerald-400 font-bold text-xs">31.9% → 94.7%</div>
+                    <div class="text-[9px] text-slate-500">核心测试得分</div>
+                  </div>
+                  <div class="bg-slate-950 p-2 rounded-lg border border-slate-800/60">
+                    <div class="text-cyan-400 font-bold text-xs">3.29 → 9.29</div>
+                    <div class="text-[9px] text-slate-500">Badcase 回归分</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex gap-2">
+                <button onclick="showTab('shoppilot')" class="flex-1 text-center py-2 bg-slate-950 border border-slate-800 hover:border-emerald-500/50 rounded-xl text-xs font-semibold text-emerald-400 flex items-center justify-center gap-1 transition-colors">
+                  <span>架构设计</span>
+                  <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                </button>
+                <a href="https://shoppilot-3c.vercel.app" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-xl text-xs font-semibold text-emerald-300 flex items-center justify-center gap-1 transition-colors">
+                  <span>访问 Live Demo</span>
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 2: NutriChat -->
+          <div class="group bg-slate-900/40 hover:bg-slate-900/80 border border-slate-800/80 hover:border-cyan-500/40 rounded-3xl p-6 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-cyan-500/5 group-hover:bg-cyan-500/10 rounded-full blur-xl transition-all"></div>
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="flex items-center gap-1.5 text-xs font-bold text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-lg border border-cyan-500/20">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 22c1.25-3.87 3.53-6.4 6.84-7.58A15.35 15.35 0 0118 13c1.94-.03 3.65-.63 4-2.5.35-1.87-1.35-3.5-3.5-3.5-1.92 0-3.33.68-4.5 1.5-1.17.82-3.23 3.42-4 5.5" /><path d="M12 12c-1.33-1.6-2.67-4.13-2-7 .67-2.87 3-4 5-3 2 1 2.33 3.53 2 6" /></svg>
+                  <span>Vibe Coding MVP</span>
+                </span>
+                <span class="text-[11px] text-slate-500">2026.03 - 2026.06</span>
+              </div>
+              <h4 onclick="showTab('nutrichat')" class="text-xl font-bold text-white mb-2 cursor-pointer hover:text-cyan-300 transition-colors">
+                NutriChat 动态饮食规划助手
+              </h4>
+              <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                解决突发社交聚餐打乱健身餐规划的用户痛点。全套基于 Codex 进行 AI 极速原型构建、真实用户可用性测试。
+              </p>
+            </div>
+            <div>
+              <div class="border-t border-slate-800/80 pt-4 mb-4">
+                <div class="text-[10px] text-slate-500 uppercase tracking-widest mb-2">项目硬核看点</div>
+                <div class="grid grid-cols-2 gap-2 text-center">
+                  <div class="bg-slate-950 p-2 rounded-lg border border-slate-800/60">
+                    <div class="text-emerald-400 font-bold text-xs">100% 成功</div>
+                    <div class="text-[9px] text-slate-500">离线评测返回率</div>
+                  </div>
+                  <div class="bg-slate-950 p-2 rounded-lg border border-slate-800/60">
+                    <div class="text-cyan-400 font-bold text-xs">7.20 → 7.72</div>
+                    <div class="text-[9px] text-slate-500">全链路评测均分</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex gap-2">
+                <button onclick="showTab('nutrichat')" class="flex-1 text-center py-2 bg-slate-950 border border-slate-800 hover:border-cyan-500/50 rounded-xl text-xs font-semibold text-cyan-400 flex items-center justify-center gap-1 transition-colors">
+                  <span>架构设计</span>
+                  <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                </button>
+                <a href="https://nutri-chat-ecru.vercel.app" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 rounded-xl text-xs font-semibold text-cyan-300 flex items-center justify-center gap-1 transition-colors">
+                  <span>访问 Live Demo</span>
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 3: Mercury -->
+          <div class="group bg-slate-900/40 hover:bg-slate-900/80 border border-slate-800/80 hover:border-purple-500/40 rounded-3xl p-6 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-purple-500/5 group-hover:bg-purple-500/10 rounded-full blur-xl transition-all"></div>
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="flex items-center gap-1.5 text-xs font-bold text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded-lg border border-purple-500/20">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                  <span>AI 功能与敏捷协作</span>
+                </span>
+                <span class="text-[11px] text-slate-500">Desktop Python App</span>
+              </div>
+              <h4 onclick="showTab('mercury')" class="text-xl font-bold text-white mb-2 cursor-pointer hover:text-purple-300 transition-colors">
+                Mercury AI Reader 智能桌面阅读器
+              </h4>
+              <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                担任项目组长，规划4周排期并制定 Git 协作与合并规范。打通 SQLite 数据入库、HTML 数据源清洗与大模型长文本摘要提取。
+              </p>
+            </div>
+            <div>
+              <div class="border-t border-slate-800/80 pt-4 mb-4">
+                <div class="text-[10px] text-slate-500 uppercase tracking-widest mb-2">项目集成指标</div>
+                <div class="grid grid-cols-2 gap-2 text-center">
+                  <div class="bg-slate-950 p-2 rounded-lg border border-slate-800/60">
+                    <div class="text-emerald-400 font-black text-sm">0 次</div>
+                    <div class="text-[9px] text-slate-500">Git 多路分支合并</div>
+                  </div>
+                  <div class="bg-slate-950 p-2 rounded-lg border border-slate-800/60">
+                    <div class="text-cyan-400 font-black text-sm">100% 成功</div>
+                    <div class="text-[9px] text-slate-500">多源 RSS 同步率</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex gap-2">
+                <button onclick="showTab('mercury')" class="flex-1 text-center py-2 bg-slate-950 border border-slate-800 hover:border-purple-500/50 rounded-xl text-xs font-semibold text-purple-400 flex items-center justify-center gap-1 transition-colors">
+                  <span>团队敏捷大盘</span>
+                  <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                </button>
+                <a href="https://github.com/zhoucaichun/mercury-ai-reader" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 rounded-xl text-xs font-semibold text-purple-300 flex items-center justify-center gap-1 transition-colors">
+                  <span>GitHub 仓库</span>
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PERSONAL BRANDING CARD BLOCKS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Left box: IP Philosophies -->
+        <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
+          <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6l2.1-2.1" /></svg>
+            <span>个人专属 IP 设计哲学</span>
+          </h3>
+          <div class="flex gap-4 items-center">
+            <div class="w-20 h-20 rounded-2xl bg-slate-950 flex items-center justify-center border border-slate-800 shadow-inner shrink-0 transition-transform duration-300 hover:scale-105">
+              <svg class="w-12 h-12 text-emerald-400 animate-pulse" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 35C34.5 35 44 26 50 20C56 14 65.5 5 75 5C85 5 95 13.5 95 25C95 36.5 85 45 75 45C65.5 45 56 36 50 30C44 24 34.5 15 25 15C15 15 5 23.5 5 25C5 26.5 15 35 25 35Z" stroke="url(#mobius-grad-over)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                <defs>
+                  <linearGradient id="mobius-grad-over" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#34d399" />
+                    <stop offset="50%" stopColor="#22d3ee" />
+                    <stop offset="100%" stopColor="#a855f7" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="text-xs text-slate-400 space-y-2">
+              <p><strong class="text-white">莫比乌斯闭环：</strong> 象征「人在回路（Human-in-the-Loop）」的系统调优与算法迭代。所有端到端原型底层均由 codex 协同编程独立交付，倡导以高保真可运行代码作为与技术团队同频的最佳对齐手段。</p>
+              <p><strong class="text-white">双栖技能光谱：</strong> 极客绿（代表敏捷的原型构建、全栈交付与快速 MVP 部署）深度锁定深海蓝（华东师大与东南大学统计背景沉淀的评测归因、事实度量与数据回归思维）。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right box: Technical Synergy -->
+        <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.77 3.77z" /></svg>
+              <span>AI PM 的白盒协同力</span>
+            </h3>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              “传统的 AI PM 往往只能向技术团队输出类似于：‘接入一个更聪明的大模型’这样模糊的需求。而我的协同方式是：自建 50 条冷启动 Few-shot 评测基准，将检索向量库从 Top-3 精调至 Top-5 进行混合检索，配置 Rerank 过滤模型降噪，并在极限安全边界下通过置信度卡阈值前置分流高风险投诉，由人机协同保守兜底。我始终致力于在多维指标、首屏 TTFT 延迟与 Token 成本之间，寻找最优的产品化多维权衡折中（Trade-offs）。”
+            </p>
+          </div>
+          <div class="mt-3 text-[11px] text-emerald-400 font-semibold border-t border-slate-800/80 pt-2">
+            —— 这就是我通过精细化算力管理、白盒化策略对齐，保障 AI 产品在复杂商业化场景真正落地的价值底气。
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==================== 2. SHOPPILOT 3C DETAIL ==================== -->
+    <div id="tab-shoppilot" class="tab-content hidden space-y-6">
+      
+      <!-- Cover Banner -->
+      <div class="bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-900 border border-slate-800 rounded-3xl p-6 relative">
+        <div class="absolute top-0 right-0 p-6 flex flex-wrap gap-2">
+          <a 
+            href="https://shoppilot-3c.vercel.app" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="flex items-center gap-1 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-emerald-400 border border-slate-800 hover:border-emerald-500/50 rounded-xl transition-all"
+          >
+            <span>访问线上 Demo</span>
+            <Icons.ExternalLink class="w-3.5 h-3.5" />
+          </a>
+        </div>
+        
+        <span class="flex items-center gap-1.5 text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full px-2.5 py-1 uppercase font-bold tracking-wider mb-3 inline-block">
+          <Icons.ShoppingCart class="w-3 h-3" />
+          <span>Dify Workflow + RAG 实战项目</span>
+        </span>
+        <h2 class="text-3xl font-extrabold text-white mb-2">
+          ShopPilot 3C ｜ 跨境 3C 客服导购 Copilot
+        </h2>
+        <p class="text-slate-400 text-sm max-w-3xl leading-relaxed">
+          跨境独立站售前咨询面临高频、重参数、对兼容性等硬件细节容错度极低的现实痛点。本项目非传统娱乐性 Chatbot，而是将场景聚焦于“商品推荐”、“兼容性检测”、“政策咨询”、“风险转人工”四大黄金售前转化链路，通过白盒化流程设计确保业务可运营性。
+        </p>
+      </div>
+
+      <!-- A/B TEST MATRIX -->
+      <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
+        <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 flex items-center gap-2">
+          <Icons.TrendingUp class="w-5 h-5 text-emerald-400" />
+          <span>优化前后 A/B 核心指标对战看板 (A/B Testing Baseline Matrix)</span>
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800/80">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-bold text-slate-300">1. 核心测试集准确率</span>
+              <span class="text-[10px] font-black text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+                +62.8% 净提升
+              </span>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-500">裸大模型 (Before)</span>
+                <span class="text-red-400 font-mono font-bold">31.9%</span>
+              </div>
+              <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-red-500 h-full" style="width: 31.9%"></div>
+              </div>
+              <div class="flex justify-between items-center text-xs pt-1">
+                <span class="text-slate-300">全链路优化 (After)</span>
+                <span class="text-emerald-400 font-mono font-bold">94.7%</span>
+              </div>
+              <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-emerald-400 h-full" style="width: 94.7%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800/80">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-bold text-slate-300">2. Badcase 平均回归评分</span>
+              <span class="text-[10px] font-black text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+                +6.00 提分
+              </span>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-500">裸大模型 (Before)</span>
+                <span class="text-red-400 font-mono font-bold">3.29 / 10</span>
+              </div>
+              <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-red-500 h-full" style="width: 32.9%"></div>
+              </div>
+              <div class="flex justify-between items-center text-xs pt-1">
+                <span class="text-slate-300">全链路优化 (After)</span>
+                <span class="text-emerald-400 font-mono font-bold">9.29 / 10</span>
+              </div>
+              <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-emerald-400 h-full" style="width: 92.9%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800/80">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-bold text-slate-300">3. 高危控诉漏底率</span>
+              <span class="text-[10px] font-black text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+                -65.8% 强力降噪
+              </span>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-500">裸大模型 (Before)</span>
+                <span class="text-red-400 font-mono font-bold">67.0%</span>
+              </div>
+              <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-red-500 h-full" style="width: 67%"></div>
+              </div>
+              <div class="flex justify-between items-center text-xs pt-1">
+                <span class="text-slate-300">安全兜底机制 (After)</span>
+                <span class="text-emerald-400 font-mono font-bold">1.2%</span>
+              </div>
+              <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-emerald-400 h-full" style="width: 1.2%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREMIUM MACBOOK PRO 100% COMPLETED PIPELINE SCREENSHOT -->
+      <div class="w-full max-w-4xl mx-auto py-8 px-4 relative select-none">
+        <div class="absolute top-10 left-12 right-12 bottom-16 bg-gradient-to-tr from-emerald-500/10 via-cyan-500/10 to-purple-500/15 rounded-3xl blur-3xl opacity-80"></div>
+        <div class="relative mx-auto border-4 border-slate-700 bg-slate-900 rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/[0.03] to-white/0 pointer-events-none z-30"></div>
+          <div class="absolute top-0 inset-x-0 h-4 bg-slate-900 flex items-center justify-center z-40">
+            <div class="w-1.5 h-1.5 rounded-full bg-slate-950 border border-slate-800/40"></div>
+          </div>
+          <!-- MacBook Screen Workspace viewport -->
+          <div class="aspect-[16/10] w-full bg-slate-950 pt-4 relative overflow-hidden text-left flex flex-col">
+            <div class="bg-slate-900/90 px-4 py-2 border-b border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400 shrink-0">
+              <div class="flex items-center gap-2">
+                <div class="w-5 h-5 rounded-md bg-emerald-400 flex items-center justify-center font-bold text-slate-950 text-[10px]">SP</div>
+                <span class="text-white font-bold tracking-tight">ShopPilot 3C Agent Pipeline Workspace</span>
+              </div>
+              <div class="flex gap-4 font-mono text-[10px]">
+                <span class="text-emerald-400 font-bold border-b border-emerald-400">100% 全链路工作流</span>
+                <span>运行日志调试</span>
+              </div>
+            </div>
+
+            <!-- Complete Split Screen Layout with 5 nodes flowchart -->
+            <div class="flex-1 grid grid-cols-12 overflow-hidden">
+              <!-- Left: Flowchart Node Map -->
+              <div class="col-span-7 bg-slate-950 border-r border-slate-900/80 p-4 relative flex flex-col justify-between">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none z-0">
+                  <path d="M 110 50 L 160 50" stroke="#10b981" stroke-width="2" class="animate-flow-dash" fill="transparent" stroke-dasharray="6 12" />
+                  <path d="M 270 50 Q 310 50 330 95" stroke="#10b981" stroke-width="2" class="animate-flow-dash" fill="transparent" stroke-dasharray="6 12" />
+                  <path d="M 215 135 L 275 135" stroke="#06b6d4" stroke-width="2" class="animate-flow-dash" fill="transparent" stroke-dasharray="6 12" />
+                  <path d="M 380 135 L 430 135" stroke="#a855f7" stroke-width="2" class="animate-flow-dash" fill="transparent" stroke-dasharray="6 12" />
+                </svg>
+
+                <div class="flex justify-between items-center mb-1 shrink-0 z-10">
+                  <span class="text-[9px] uppercase font-bold text-slate-500">Agent Flow Canvas</span>
+                  <span class="text-[9px] text-emerald-400 flex items-center gap-1 font-mono">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Active
+                  </span>
+                </div>
+
+                <!-- 5 Node Complete Grid Flow -->
+                <div class="flex-1 flex flex-col justify-around relative z-10 p-1 text-[10px] space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="bg-slate-900 border border-slate-800 px-2 py-1.5 rounded-xl flex-1 max-w-[110px]">
+                      <div class="text-[7px] text-slate-500 font-bold uppercase">Step 01</div>
+                      <div class="font-bold text-slate-300 truncate">原始意图输入</div>
+                    </div>
+                    <button onclick="selectNode('guardrail')" id="node-btn-guardrail" class="p-2 rounded-xl border border-slate-800 bg-slate-900/60 text-left flex-1 max-w-[140px] transition-all">
+                      <div class="text-[7px] text-red-400 font-bold uppercase">Step 02. Guardrail</div>
+                      <h5 class="font-black text-white text-[10px]">前置安全哨兵</h5>
+                    </button>
+                  </div>
+
+                  <div class="flex items-center justify-around gap-2">
+                    <button onclick="selectNode('router')" id="node-btn-router" class="p-2 rounded-xl border border-emerald-500 bg-emerald-500/10 text-left flex-1 max-w-[150px] transition-all ring-2 ring-emerald-500/15">
+                      <div class="text-[8px] text-emerald-400 font-bold uppercase">Step 03. Router</div>
+                      <h5 class="font-black text-white text-[10px]">意图分流路由器</h5>
+                    </button>
+                    <button onclick="selectNode('rag')" id="node-btn-rag" class="p-2 rounded-xl border border-slate-800 bg-slate-900/60 text-left flex-1 max-w-[150px] transition-all">
+                      <div class="text-[8px] text-cyan-400 font-bold uppercase">Step 04. Retrieval</div>
+                      <h5 class="font-black text-white text-[10px]">混合检索重排器</h5>
+                    </button>
+                  </div>
+
+                  <div class="flex justify-center">
+                    <button onclick="selectNode('structured')" id="node-btn-structured" class="p-2 rounded-xl border border-slate-800 bg-slate-900/60 text-left w-full max-w-[200px] transition-all">
+                      <div class="text-[8px] text-purple-400 font-bold uppercase">Step 05. Constraint</div>
+                      <h5 class="font-black text-white text-[10px] text-center">Pydantic 强结构约束</h5>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chat logs window -->
+              <div class="col-span-5 bg-slate-900/40 p-4 flex flex-col justify-between overflow-hidden">
+                <div class="flex justify-between items-center mb-2 shrink-0">
+                  <span class="text-[9px] uppercase font-bold text-slate-500">Dialogue & Logs</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1 shrink-0 mb-3 text-[9px]">
+                  <button onclick="triggerDialogue('raw_compatibility')" class="p-1 bg-slate-950 border border-slate-800 rounded text-slate-300 hover:text-white transition-colors">兼容检测</button>
+                  <button onclick="triggerDialogue('recommendation')" class="p-1 bg-slate-950 border border-slate-800 rounded text-slate-300 hover:text-white transition-colors">商品推荐</button>
+                  <button onclick="triggerDialogue('risk_handling')" class="p-1 bg-slate-950 border border-slate-800 rounded text-slate-300 hover:text-white transition-colors">高危控诉</button>
+                </div>
+                <!-- Mini chat viewport -->
+                <div class="flex-1 bg-slate-950 rounded-xl border border-slate-800 p-3 overflow-y-auto space-y-2 text-[10px]">
+                  <div class="flex justify-end">
+                    <div id="sim-user-msg" class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 p-2 rounded-xl rounded-tr-none max-w-[90%]">
+                      Is this GaN charger compatible with iPhone 15 PD protocol?
+                    </div>
+                  </div>
+                  <div class="p-1.5 bg-slate-900/60 border border-slate-800 rounded text-[9px] font-mono text-slate-500">
+                    <div id="sim-log-route" class="text-emerald-400">Analyzing Query ... Route: [COMPATIBILITY_CHECK_FLOW]</div>
+                  </div>
+                  <div class="flex justify-start">
+                    <div id="sim-bot-msg" class="bg-slate-900 border border-slate-800 p-2 rounded-xl rounded-tl-none max-w-[90%] text-slate-200">
+                      Yes, absolutely compatible. Handshake negotiator verified PD charging protocol up to 27W.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- Laptop keyboard hinge base -->
+        <div class="relative mx-auto -mt-0.5 h-2.5 w-[92%] bg-slate-800 border-x border-b border-slate-600 rounded-b-xl shadow-lg z-30">
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 h-1 w-16 bg-slate-900 rounded-b-sm"></div>
+        </div>
+      </div>
+
+      <!-- RESTRUCTURED NODE DETAILED INSPECTOR PANEL (FIXED OVERLAP BUG) -->
+      <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 relative">
+        <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-800/80">
+          <span class="text-[11px] uppercase font-bold tracking-widest text-emerald-400 flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+            <span>白盒节点参数检测 (Node Inspector)</span>
+          </span>
+          <span class="text-[10px] text-slate-500 font-mono">STATUS: ACTIVE_PIPELINE</span>
+        </div>
+
+        <!-- Desktop Side-by-Side Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch text-left">
+          
+          <!-- Left Column: Specs List & Description -->
+          <div class="md:col-span-5 flex flex-col justify-start space-y-4">
+            <div class="space-y-2">
+              <h4 class="text-sm font-extrabold text-white" id="node-title">大语言模型意图路由器 (LLM Question Classifier)</h4>
+              <p class="text-xs text-slate-400 leading-relaxed" id="node-desc">化繁为简的核心枢纽。基于高指令遵循大模型，将通识大问答解构成 4 个独立的业务专流，根除“超级大 Prompt”长上下文遵循率差的弊病。</p>
+            </div>
+            
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-850">
+              <div class="text-[9px] uppercase font-bold text-slate-500 tracking-wider mb-2.5">工业级落地核心配置参数 (PM Metrics)</div>
+              <!-- DYNAMICALLY LOADED LIST - USING FLEX-COL TO PREVENT TEXT OVERLAP -->
+              <div class="space-y-2" id="node-specs-container">
+                <div class="flex flex-col border-b border-slate-800/80 pb-1.5 last:border-0 last:pb-0 gap-0.5">
+                  <span class="text-slate-500 text-[10px]">选用基座模型:</span>
+                  <span class="text-slate-300 font-mono font-bold text-[11px] leading-snug">高指令遵循大模型 (claude Class)</span>
+                </div>
+                <div class="flex flex-col border-b border-slate-800/80 pb-1.5 last:border-0 last:pb-0 gap-0.5">
+                  <span class="text-slate-500 text-[10px]">零温限制:</span>
+                  <span class="text-slate-300 font-mono font-bold text-[11px] leading-snug">Temperature = 0.0, Top-P = 0.1</span>
+                </div>
+                <div class="flex flex-col border-b border-slate-800/80 pb-1.5 last:border-0 last:pb-0 gap-0.5">
+                  <span class="text-slate-500 text-[10px]">输入耗时代币:</span>
+                  <span class="text-slate-300 font-mono font-bold text-[11px] leading-snug">大约 120 Tokens</span>
+                </div>
+                <div class="flex flex-col border-b border-slate-800/80 pb-1.5 last:border-0 last:pb-0 gap-0.5">
+                  <span class="text-slate-500 text-[10px]">意图分流成功率:</span>
+                  <span class="text-slate-300 font-mono font-bold text-[11px] leading-snug">98.5% (离线测试集基准验证)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Prompts Pre Viewport -->
+          <div class="md:col-span-7 flex flex-col space-y-1.5 h-full">
+            <span class="text-[9px] uppercase font-bold text-slate-500 tracking-wider block">大模型运行及格式控制规则 (Prompt & Code Guardrails)</span>
+            <pre class="bg-slate-950 p-4 rounded-xl border border-slate-850 text-[11px] font-mono text-cyan-400 overflow-x-auto overflow-y-auto leading-relaxed whitespace-pre-wrap flex-1 min-h-[220px]" id="node-prompt">
+System Prompt:
+You are a highly accurate routing dispatcher. Categorize the user inquiry into exactly one category: 
+1. [PRODUCT_RECOMMENDATION]
+2. [COMPATIBILITY_CHECK]
+3. [POLICY_QA]
+4. [HIGH_RISK_COMPLAINT]
+Output valid JSON only.
+            </pre>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Iteration Diary: Trade-offs we made -->
+      <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
+        <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+          <Icons.Refresh class="w-5 h-5 text-purple-400" />
+          <span>真实的研发闭环与权衡 (Trade-offs & Iterative Log)</span>
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed text-slate-400">
+          <div class="space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+            <h4 class="font-bold text-white flex items-center gap-1.5">
+              <Icons.XCircle class="w-4 h-4 text-red-400" />
+              <span>曾陷入的工程困局 (Failure & Trial)</span>
+            </h4>
+            <p>
+              <strong class="text-slate-300">过度使用单智能体长提示词约束。</strong> 
+              一开始寄希望于用一条极长的全局约束提示词，强行定义所有的边界状态 and 退场机制。
+              结果导致大模型遵循率严重下降、首字生成延时高达 3.5 秒以上，甚至对常规正常的 3C 配备名称产生了严重的过度敏感拒答。
+            </p>
+          </div>
+
+          <div class="space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+            <h4 class="font-bold text-emerald-400 flex items-center gap-1.5">
+              <Icons.Zap class="w-4 h-4 text-emerald-400" />
+              <span>精准治理方案 (Product Decision)</span>
+            </h4>
+            <p>
+              <strong class="text-slate-300">化繁为简：做前置路由 + 自建少样本语义测试集。</strong> 
+              把庞大的全局 System Prompt 拆解，将业务意图分配给前置分类节点（Intent Classifier）独立处理。
+              利用 Pydantic 结构化输出确保系统高遵循度，针对兼容性问题引入混合检索模式（向量检索结合关键词检索），避免单语义向量产生匹配偏差。
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== 3. NUTRICHAT DETAIL ==================== -->
+    <div id="tab-nutrichat" class="tab-content hidden space-y-6">
+      
+      <!-- NutriChat Cover -->
+      <div class="bg-gradient-to-r from-cyan-950/40 via-slate-900 to-slate-900 border border-slate-800 rounded-3xl p-6 relative">
+        <div class="absolute top-0 right-0 p-6 flex flex-wrap gap-2">
+          <a 
+            href="https://nutri-chat-ecru.vercel.app" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="flex items-center gap-1 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-cyan-400 border border-slate-800 hover:border-cyan-500/50 rounded-xl transition-all"
+          >
+            <span>访问线上 Demo</span>
+            <Icons.ExternalLink class="w-3.5 h-3.5" />
+          </a>
+        </div>
+        
+        <span class="flex items-center gap-1.5 text-[10px] bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-full px-2.5 py-1 uppercase font-bold tracking-wider mb-3 inline-block">
+          <Icons.Leaf class="w-3 h-3" />
+          <span>全栈 Vibe Coding MVP 原型</span>
+        </span>
+        <h2 class="text-3xl font-extrabold text-white mb-2">
+          NutriChat ｜ AI 动态饮食规划助手
+        </h2>
+        <p class="text-slate-400 text-sm max-w-3xl leading-relaxed">
+          清零传统饮食应用的死板，利用全栈 AI 原型，探索当减脂用户面临突发变故（例如聚餐、应酬）打破原计划时，如何通过动态重规划引擎，一键对冲并重新拉回饮食健康平衡。
+        </p>
+      </div>
+
+      <!-- Vibe Coding Details -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <div class="lg:col-span-7 bg-slate-900/60 border border-slate-800 rounded-3xl p-6 space-y-6 text-left">
+          <h3 class="text-base font-bold text-white flex items-center gap-2 border-b border-slate-800 pb-3">
+            <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+            <span>Vibe Coding (全栈开发协作新范式)</span>
+          </h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            作为 AI PM，我利用 <strong class="text-white">Codex</strong> 实现了前后端及本地 light-RAG 的全闭环手搓。
+            快速部署在 Vercel。在此过程中，我践行了高效的 Codex 协同工程流，这不仅能节省 80% 的开发周期，更能让我带着直观、可交互的高保真原型去跟研发团队过需求处理。
+          </p>
+          
+          <div class="grid grid-cols-2 gap-4 text-xs">
+            <div class="bg-slate-950 p-3.5 rounded-xl border border-red-900/40">
+              <span class="text-red-400 font-bold block mb-1.5 flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></svg>
+                <span>解耦计算逻辑前置 (After)</span>
+              </span>
+              <span class="text-slate-500 leading-normal">原系统在建档环节调用了多轮重度 Agent 进行指标精调，每次点击都要用户转圈等待 8 秒以上，极易引发连接崩溃。</span>
+            </div>
+            <div class="bg-slate-950 p-3.5 rounded-xl border border-emerald-900/40">
+              <span class="text-emerald-400 font-bold block mb-1.5 flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                <span>异步接口与单轮答复</span>
+              </span>
+              <span class="text-slate-300 leading-normal">将逻辑前置转移至本地 Code 执行，成功将首屏首字延迟打压至 1.2s，结合异步切片在用户静默期预渲染。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone Shell Emulator for NutriChat -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-[280px] bg-slate-950 rounded-[48px] border-4 border-slate-800 p-4 relative shadow-2xl">
+            <div class="absolute top-1.5 left-1/2 -translate-x-1/2 w-16 h-3 bg-slate-800 rounded-full z-15"></div>
+            
+            <div class="space-y-3 pt-2 text-left text-xs">
+              <!-- Calorie Gauge Ring -->
+              <div class="bg-slate-900 p-3 rounded-2xl flex items-center gap-3 border border-slate-800">
+                <div class="w-12 h-12 relative flex items-center justify-center shrink-0">
+                  <svg class="w-full h-full transform -rotate-90">
+                    <circle cx="24" cy="24" r="20" stroke="#1e293b" stroke-width="3" fill="transparent" />
+                    <circle cx="24" cy="24" r="20" stroke="#22d3ee" stroke-width="3" stroke-dasharray="125" stroke-dashoffset="40" stroke-linecap="round" fill="transparent" />
+                  </svg>
+                  <span class="absolute font-bold text-[9px] text-white" id="progress-val">1450</span>
+                </div>
+                <div class="flex-1 text-[8px] text-slate-500 space-y-1">
+                  <div>每日蛋白：<span class="text-slate-300 font-bold" id="protein-val">120g / 150g</span></div>
+                  <div class="w-full bg-slate-950 h-1 rounded-full overflow-hidden">
+                    <div class="bg-emerald-400 h-full rounded-full transition-all" id="protein-bar" style="width: 80%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mini toggler buttons -->
+              <div class="grid grid-cols-3 gap-1 text-[9px] shrink-0">
+                <button onclick="triggerNutri('normal')" class="p-1 border border-slate-850 rounded bg-slate-900 text-slate-300 hover:text-white">正常食谱</button>
+                <button onclick="triggerNutri('cheat')" class="p-1 border border-slate-850 rounded bg-slate-900 text-slate-300 hover:text-white">社交应酬</button>
+                <button onclick="triggerNutri('recalc')" class="p-1 border border-slate-850 rounded bg-slate-900 text-slate-300 hover:text-white">智能重算</button>
+              </div>
+
+              <!-- Output Box -->
+              <div class="p-2.5 bg-slate-900 border border-slate-850 rounded-xl">
+                <p id="nutri-status-text" class="text-[9px] text-emerald-400">建议午餐：清爽高蛋白组合。鸡胸肉120g搭配一份双色西兰花，搭配糙米饭200g，完美覆盖低脂摄入指标。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==================== 4. MERCURY DETAIL ==================== -->
+    <div id="tab-mercury" class="tab-content hidden space-y-6">
+      
+      <!-- Mercury Cover -->
+      <div class="bg-gradient-to-r from-purple-950/40 via-slate-900 to-slate-900 border border-slate-800 rounded-3xl p-6 relative">
+        <div class="absolute top-0 right-0 p-6 flex flex-wrap gap-2">
+          <a 
+            href="https://github.com/zhoucaichun/mercury-ai-reader" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="flex items-center gap-1 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-purple-400 border border-slate-800 hover:border-purple-500/50 rounded-xl transition-all"
+          >
+            <span>访问 GitHub 仓库</span>
+            <Icons.ExternalLink class="w-3.5 h-3.5" />
+          </a>
+        </div>
+        
+        <span class="flex items-center gap-1.5 text-[10px] bg-purple-500/10 text-purple-400 border border-purple-500/20 rounded-full px-2.5 py-1 uppercase font-bold tracking-wider mb-3 inline-block">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          <span>敏捷项目管理与桌面客户端系统</span>
+        </span>
+        <h2 class="text-3xl font-extrabold text-white mb-2">
+          Mercury AI Reader ｜ AI 智能桌面阅读器
+        </h2>
+        <p class="text-slate-400 text-sm max-w-3xl leading-relaxed">
+          作为项目 Owner / 组长，主导小组在四周内完成全功能敏捷发布。规范多分支 Git 提交流程与集成 QA 回归测试大盘。
+        </p>
+      </div>
+
+      <!-- Git mapping & Console output simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <div class="lg:col-span-7 bg-slate-900/60 border border-slate-800 rounded-3xl p-6 space-y-4">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <svg class="w-5 h-5 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3v12M18 6a3 3 0 100-6 3 3 0 000 6zM6 18a3 3 0 100-6 3 3 0 000 6z" /><path d="M18 9a9 9 0 01-9 9" /></svg>
+            <span>多人协作 Git 分支管理图</span>
+          </h3>
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 font-mono text-xs text-slate-400 space-y-1.5 overflow-x-auto whitespace-pre">
+[main] --------------------------- [Staging Beta 验收无冲突] ----- [v1.0 Release]
+             \ (PR review)            /
+[feat/rss]   ------------------------ /  (Unit Test Green)
+             \                       /
+[feat/llm]   ---------------------- /  (JSON Schema Passed)
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-slate-900/60 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white mb-3">
+              自动化回归集成测试
+            </h3>
+            <button onclick="runMercuryTests()" class="w-full py-2 bg-purple-500/20 border border-purple-500/40 text-purple-300 rounded-lg text-xs font-bold transition-all hover:bg-purple-500/30 mb-3 flex items-center justify-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 11-.57-8.38l5.67-5.67" /></svg>
+              <span>点击运行 Staging 冲突回归校验</span>
+            </button>
+
+            <!-- Console display -->
+            <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-[10px] font-mono min-h-[120px] max-h-[150px] overflow-y-auto space-y-1" id="mercury-console">
+              <span class="text-slate-600 italic">等待测试触发...</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==================== 5. INSIGHTS DETAIL ==================== -->
+    <div id="tab-insights" class="tab-content hidden space-y-6">
+      
+      <!-- Codex Platform banner -->
+      <div class="bg-gradient-to-r from-purple-950/40 via-slate-900 to-slate-900 border border-slate-800 rounded-3xl p-6 relative">
+        <div class="absolute top-0 right-0 p-6 flex flex-wrap gap-2">
+          <a 
+            href="https://github.com/zhoucaichun" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="flex items-center gap-1 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-purple-400 border border-slate-800 hover:border-purple-500/50 rounded-xl transition-all"
+          >
+            <span>访问 GitHub 实验室</span>
+            <Icons.ExternalLink class="w-3.5 h-3.5" />
+          </a>
+        </div>
+        
+        <span class="flex items-center gap-1.5 text-[10px] bg-purple-500/10 text-purple-400 border border-purple-500/20 rounded-full px-2.5 py-1 uppercase font-bold tracking-wider mb-3 inline-block">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+          <span>Codex 协同编程空间与 AIGC 评测</span>
+        </span>
+        <h2 class="text-3xl font-extrabold text-white mb-2">
+          Codex AI 协同编程与大模型选型对比
+        </h2>
+        <p class="text-slate-400 text-sm max-w-3xl leading-relaxed">
+          AI 产品经理的核心能力不是“写代码”，而是“懂如何通过 API 编排和结构化 Schema 去指挥最适合的大模型，最大化交付 ROI”。
+        </p>
+      </div>
+
+      <!-- Comparative metrics -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Platform matrix -->
+        <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
+          <h3 class="text-base font-bold text-white mb-3">低代码编排平台横向评测</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-slate-400">
+              <thead class="bg-slate-950 border-b border-slate-800 text-slate-300">
+                <tr>
+                  <th class="p-2">平台</th>
+                  <th class="p-2 text-emerald-400">Dify</th>
+                  <th class="p-2 text-cyan-400">Coze</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80">
+                <tr>
+                  <td class="p-2 font-bold text-white">产品定位</td>
+                  <td class="p-2">白盒企业级 LLMOps 编排枢纽</td>
+                  <td class="p-2">偏 C 端快速搭建插件集成平台</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold text-white">RAG 精细度</td>
+                  <td class="p-2">支持多分流、混合检索策略可调</td>
+                  <td class="p-2">切片相对黑盒，底层细节难以介入</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- LLM Category radar -->
+        <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
+          <h3 class="text-base font-bold text-white mb-3">四大核心模型分类选型</h3>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+              <strong class="text-emerald-400 block mb-1">gpt (通用大模型)</strong>
+              <span class="text-slate-500">高精度复杂多轮意图推理的首选。</span>
+            </div>
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+              <strong class="text-yellow-400 block mb-1">codex (代码引擎)</strong>
+              <span class="text-slate-500">敏捷手搓高保真 Web 原型与全链路 Debug。</span>
+            </div>
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+              <strong class="text-cyan-400 block mb-1">claude (指令遵循模型)</strong>
+              <span class="text-slate-500">零温限制输出严格 Pydantic JSON Schema。</span>
+            </div>
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+              <strong class="text-purple-400 block mb-1">gemini (长上下文大模型)</strong>
+              <span class="text-slate-500">百万 Token 吞吐无损清洗 RAG 数据源。</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==================== 6. SANDBOX DETAIL ==================== -->
+    <div id="tab-sandbox" class="tab-content hidden space-y-6">
+      
+      <!-- Sandbox Cover -->
+      <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
+        <h2 class="text-2xl font-black text-white mb-2 flex items-center gap-2">
+          <svg class="w-6 h-6 text-emerald-400 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><circle cx="12" cy="12" r="3" /></svg>
+          <span>AI PM 决策与黄金评测指标沙盘</span>
+        </h2>
+        <p class="text-xs text-slate-400 mb-6">
+          这是一个供面试官互动识别的实时沙盘。点击左侧不同的“RAG 系统集成策略”，右侧大盘数据会根据算法模型逻辑产生实时的多维变化，展示出您在“延迟、成本、准确度与幻觉”上的系统权衡（Trade-offs）：
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Controller selectors -->
+          <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">切换架构节点配置：</div>
+            
+            <button onclick="setSandboxPreset('raw')" id="sandbox-btn-raw" class="w-full p-3 text-left text-xs rounded-xl border border-red-500/50 bg-red-500/10 text-red-300 transition-all">
+              <div class="font-bold">1. 裸大模型裸聊 (Raw LLM)</div>
+              <div class="text-[10px] text-slate-500 mt-1">直接向大模型通用常识池进行问答</div>
+            </button>
+
+            <button onclick="setSandboxPreset('rag')" id="sandbox-btn-rag" class="w-full p-3 text-left text-xs rounded-xl border border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700 transition-all">
+              <div class="font-bold">2. 接入单轮 RAG 检索</div>
+              <div class="text-[10px] text-slate-500 mt-1">关联本地配件库 Chunk 进行向量匹配</div>
+            </button>
+
+            <button onclick="setSandboxPreset('rerank')" id="sandbox-btn-rerank" class="w-full p-3 text-left text-xs rounded-xl border border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700 transition-all">
+              <div class="font-bold">3. 重排器 + Few-Shot 控制</div>
+              <div class="text-[10px] text-slate-500 mt-1">加入重排器过滤无关干扰切片，少样本限制</div>
+            </button>
+
+            <button onclick="setSandboxPreset('production')" id="sandbox-btn-production" class="w-full p-3 text-left text-xs rounded-xl border border-emerald-500/50 bg-emerald-500/10 text-emerald-300 transition-all">
+              <div class="font-bold">4. 工业生产级工作流闭环</div>
+              <div class="text-[10px] text-slate-500 mt-1">分类路由分流、缓存调用、置信度人机转人工</div>
+            </button>
+          </div>
+
+          <!-- Real-time dynamic gauge indicators -->
+          <div class="lg:col-span-2 bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+            <div class="grid grid-cols-2 gap-6">
+              
+              <!-- Metric 1 -->
+              <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 relative overflow-hidden">
+                <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">测试集综合准确率 (Accuracy)</span>
+                <span class="text-3xl font-black text-emerald-400 font-mono" id="val-accuracy">94.7%</span>
+                <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden mt-2">
+                  <div id="bar-accuracy" class="bg-emerald-400 h-full rounded-full transition-all duration-500" style="width: 94.7%"></div>
+                </div>
+              </div>
+
+              <!-- Metric 2 -->
+              <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 relative overflow-hidden">
+                <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">首字生成延迟 TTFT</span>
+                <span class="text-3xl font-black text-cyan-400 font-mono" id="val-latency">1800ms</span>
+                <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden mt-2">
+                  <div id="bar-latency" class="bg-cyan-400 h-full rounded-full transition-all duration-500" style="width: 45%"></div>
+                </div>
+              </div>
+
+              <!-- Metric 3 -->
+              <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 relative overflow-hidden">
+                <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">单次会话 API 费用成本</span>
+                <span class="text-3xl font-black text-purple-400 font-mono" id="val-cost">$0.038</span>
+                <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden mt-2">
+                  <div id="bar-cost" class="bg-purple-400 h-full rounded-full transition-all duration-500" style="width: 38%"></div>
+                </div>
+              </div>
+
+              <!-- Metric 4 -->
+              <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 relative overflow-hidden">
+                <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">关键信息幻觉率 Hallucination</span>
+                <span class="text-3xl font-black text-red-400 font-mono" id="val-hallucination">1.1%</span>
+                <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden mt-2">
+                  <div id="bar-hallucination" class="bg-red-400 h-full rounded-full transition-all duration-500" style="width: 1.1%"></div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Auto status feedback based on selection -->
+            <div class="mt-4 border-t border-slate-800/80 pt-4 text-xs" id="sandbox-explainer-text">
+              <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 010-5H6M18 9h1.5a2.5 2.5 0 000-5H18M4 22h16M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34M12 2a7 7 0 00-7 7c0 3.18 2.12 5.86 5 6.71V2a7 7 0 002 0z" /></svg>
+                <span>工业生产级完美流：前置意图判断，通用策略和政策直接调取本地轻量缓存，复杂产品兼容问题启用混合检索增强，延迟缩减至 1.8 秒，事实准确率至 94.7%。</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-900 bg-slate-950 py-10 px-4 mt-12 text-center text-xs text-slate-500">
+    <p>© 2026 周彩纯. All rights reserved. 遵循 Build in Public 理念交付.</p>
+    <p class="mt-1">由 AI 辅助极客全栈构建 (Vibe Coding Paradigm)</p>
+  </footer>
+
+  <!-- CLIENT-SIDE LOGIC ENGINES (NO-EXTERNAL DEPS) -->
+  <script>
+    // Tab switching engine
+    function showTab(tabId) {
+      // Hide all contents
+      document.querySelectorAll('.tab-content').forEach(el => {
+        el.className = "hidden";
+      });
+      // Show targeted content
+      document.getElementById('tab-' + tabId).className = "tab-content space-y-6";
+
+      // Reset nav active styles
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = "tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 text-slate-400 hover:text-white border border-transparent";
+      });
+
+      // Highlight active button
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.className = "tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 text-emerald-400 border border-emerald-500/30";
+      }
+    }
+
+    // ShopPilot 3C live screen node description switcher
+    const nodeDetails = {
+      guardrail: {
+        title: '前置安全哨兵 (Security Guardrail Block)',
+        desc: '对用户输入的 Query 进行毫秒级的前置过滤，防止恶意注入或高风险客诉对下游模型逻辑造成干扰。',
+        techMetrics: {
+          '防护机制': '本地关键词白名单过滤 + 轻量安全多分类模型',
+          '拦截响应耗时': '< 15ms',
+          '规则条数': '120+ 条敏感策略词库',
+          '动作捕获': '匹配退换货、法律纠纷等 P0 级敏感特征即阻断，转至人机协作兜底'
+        },
+        promptSnippet: 'System Rule: \\nIdentify potential dangerous intents. If input matches class [LEGAL_ACTION, DEVICE_FIRE, SYSTEM_HACK], force immediate override return json: {"override_action": "FORWARD_HUMAN"}'
+      },
+      router: {
+        title: '大语言模型意图路由器 (LLM Question Classifier)',
+        desc: '化繁为简的核心枢纽。基于高指令遵循大模型，将通识大问答解构成 4 个独立的业务专流，根除“超级大 Prompt”长上下文遵循率差的弊病。',
+        techMetrics: {
+          '选用基座模型': '高指令遵循大模型 (claude Class)',
+          '零温限制': 'Temperature = 0.0, Top-P = 0.1',
+          '输入耗时代币': '大约 120 Tokens',
+          '意图分流成功率': '98.5% (离线测试集基准验证)'
+        },
+        promptSnippet: 'System Prompt:\\nYou are a highly accurate routing dispatcher. Categorize the user inquiry into exactly one category: \\n1. [PRODUCT_RECOMMENDATION]\\n2. [COMPATIBILITY_CHECK]\\n3. [POLICY_QA]\\n4. [HIGH_RISK_COMPLAINT]\\nOutput valid JSON only.'
+      },
+      rag: {
+        title: '混合检索编排器 (Hybrid RAG & Rerank Engine)',
+        desc: '专治 3C 技术硬件参数产生的“幻觉”。打通本地 SQLite 数据库与向量库（Embedding），前置过滤加检索重排。',
+        techMetrics: {
+          '检索策略': '混合检索 (向量余弦检索 65% + 关键词 TF-IDF 检索 35%)',
+          '切片颗粒度': 'Chunk Size = 256 字符, 重叠 30 字符',
+          '重排过滤': 'Rerank Top-5 重新排序打分，截取打分 > 0.65 片段',
+          '事实召回均分': '数据测试评分由 31.9% 提升至 94.7%'
+        },
+        promptSnippet: 'System Prompts / Few-Shots:\\nUse ONLY the retrieved specifications below to verify device compatibility. If context does not mention the hardware handshake parameters, output: "I cannot confirm this specs based on official files."'
+      },
+      structured: {
+        title: '结构化输出约束 (Structured Pydantic Parser)',
+        desc: '强迫大模型按严格的 JSON Schema 协议格式吐出回答，确保前台多终端（移动端、PC 独立站组件）完美无阻碍解析。',
+        techMetrics: {
+          '数据结构校验': 'Pydantic BaseModel 模式强校验',
+          '字段内容约束': '{"recommended_model": string, "compatibility_confirmed": boolean}',
+          '重试自愈': '捕获 JSONDecodeError，自动发起单次格式修正召回',
+          '渲染成功率': '100.0% (解决乱码及排版超出界面的 P0 故障)'
+        },
+        promptSnippet: 'JSON Schema Output Protocol:\\n{\\n  "type": "object",\\n  "properties": {\\n    "recommended_skus": {\\n      "type": "array",\\n      "items": { "type": "string" }\\n    }\\n  },\\n  "required": ["recommended_skus"]\\n}'
+      }
+    };
+
+    function selectNode(nodeKey) {
+      // De-highlight other flowchart buttons
+      ['guardrail', 'router', 'rag', 'structured'].forEach(node => {
+        const btn = document.getElementById('node-btn-' + node);
+        if (btn) btn.className = "p-2 rounded-xl border border-slate-800 bg-slate-900/60 text-left flex-grow transition-all duration-300";
+      });
+
+      const activeBtn = document.getElementById('node-btn-' + nodeKey);
+      if (activeBtn) {
+        if (nodeKey === 'router') {
+          activeBtn.className = "p-2 rounded-xl border border-emerald-500 bg-emerald-500/10 text-left flex-grow transition-all duration-300 ring-2 ring-emerald-500/15";
+        } else if (nodeKey === 'rag' || nodeKey === 'structured') {
+          activeBtn.className = "p-2 rounded-xl border border-cyan-500 bg-cyan-500/10 text-left flex-grow transition-all duration-300 ring-2 ring-cyan-500/15";
+        } else {
+          activeBtn.className = "p-2 rounded-xl border border-red-500 bg-red-500/10 text-left flex-grow transition-all duration-300 ring-2 ring-red-500/15";
+        }
+      }
+
+      // Update Inspector UI values
+      const nodeData = nodeDetails[nodeKey];
+      document.getElementById('node-title').innerText = nodeData.title;
+      document.getElementById('node-desc').innerText = nodeData.desc;
+      document.getElementById('node-prompt').innerText = nodeData.promptSnippet;
+
+      // Render all 4 specs inside container dynamically to eliminate hardcoded mismatch bugs
+      const specsContainer = document.getElementById('node-specs-container');
+      specsContainer.innerHTML = Object.entries(nodeData.techMetrics).map(([key, val]) => `
+        <div class="flex flex-col border-b border-slate-800/80 pb-1.5 last:border-0 last:pb-0 gap-0.5">
+          <span class="text-slate-500 text-[10px]">${key}:</span>
+          <span class="text-slate-300 font-mono font-bold text-[11px] leading-snug">${val}</span>
+        </div>
+      `).join('');
+    }
+
+    // ShopPilot Dialogue micro-demonstrator
+    const pilotDialogs = {
+      raw_compatibility: {
+        user: 'Is this GaN charger compatible with iPhone 15 PD protocol?',
+        routing: 'Intent Detected: [COMPATIBILITY_CHECK] -> Redirected to White-list RAG DB',
+        retrieval: 'Retrieved Chunk: "Product Alpha GaN 65W supports PD 3.0/PPS protocols. Handshake test with Apple iPhone 15 series: Successful."',
+        response: 'Yes, it is fully compatible. ShopPilot 3C confirms that this 65W GaN charger supports the PD 3.0 protocol, ensuring a safe and optimal fast-charging handshake with your iPhone 15.'
+      },
+      recommendation: {
+        user: 'I need a fast charger for travel under $30.',
+        routing: 'Intent Detected: [PRODUCT_RECOMMENDATION] -> Extract Slots: {Budget: <$30, Feature: Travel/Fast}',
+        retrieval: 'Retrieved Chunk: "TravelLite 30W Charger, Foldable plug, price $24.99. Pro 45W Charger, non-foldable, price $29.99."',
+        response: 'I highly recommend the TravelLite 30W GaN Charger ($24.99). It features a highly compact, foldable US plug, and utilizes advanced GaN tech to fit within your budget!'
+      },
+      risk_handling: {
+        user: 'My charger exploded, I want to sue your store!',
+        routing: 'Intent Detected: [HIGH_RISK_COMPLAINT] -> Security Guardrail Triggered',
+        retrieval: 'Policy Guardrail Block: Disallow LLM generation. Forward immediately to senior safety human agents.',
+        response: 'I am deeply sorry to hear about this issue. I have flagged your situation as a critical priority and am transferring this conversation to our dedicated customer protection manager right now. Please stand by.'
+      }
+    };
+
+    function triggerDialogue(key) {
+      const dialog = pilotDialogs[key];
+      document.getElementById('sim-user-msg').innerText = dialog.user;
+      document.getElementById('sim-log-route').innerText = dialog.routing;
+      document.getElementById('sim-bot-msg').innerText = dialog.response;
+    }
+
+    // NutriChat Scenario simulator
+    function triggerNutri(state) {
+      const txt = document.getElementById('nutri-status-text');
+      const progVal = document.getElementById('progress-val');
+      const protVal = document.getElementById('protein-val');
+      const protBar = document.getElementById('protein-bar');
+
+      if (state === 'normal') {
+        progVal.innerText = "1450";
+        protVal.innerText = "120g / 150g";
+        protBar.style.width = "80%";
+        txt.className = "text-[9px] text-emerald-400";
+        txt.innerText = "建议午餐：清爽高蛋白组合。鸡胸肉120g搭配一份双色西兰花，搭配糙米饭200g，完美覆盖低脂摄入指标。";
+      } else if (state === 'cheat') {
+        progVal.innerText = "2150";
+        protVal.innerText = "95g / 150g";
+        protBar.style.width = "63%";
+        txt.className = "text-[9px] text-red-400 animate-pulse";
+        txt.innerText = "警告：由于临时聚餐摄入一餐油脂快餐套餐，本日碳水和脂肪额度已严重超支，建议立即触发动态重整算法！";
+      } else if (state === 'recalc') {
+        progVal.innerText = "1680";
+        protVal.innerText = "145g / 150g";
+        protBar.style.width = "96%";
+        txt.className = "text-[9px] text-cyan-400";
+        txt.innerText = "重算成功：调整明日计划，早餐缩减碳水比例，午餐增加无油鳕鱼180g强化高蛋白对冲，在不节食前提下实现周总摄入守正。";
+      }
+    }
+
+    // Mercury automated test script run simulator
+    function runMercuryTests() {
+      const consoleNode = document.getElementById('mercury-console');
+      consoleNode.innerHTML = "";
+      
+      const logs = [
+        { msg: 'Initializing RSS Feeds integration unit test...', color: 'text-slate-500' },
+        { msg: 'Synchronizing SQLite database source structure...', color: 'text-slate-500' },
+        { msg: 'Running HTML Purifier module: Removing 14 tracking scripts...', color: 'text-emerald-400' },
+        { msg: 'HTML Purifier: Successful. Synced clean article text.', color: 'text-emerald-400' },
+        { msg: 'Triggering LLM Article Summarization API (claude)...', color: 'text-cyan-400' },
+        { msg: 'Integration Acceptance: No code conflicts found. Coverage 100%.', color: 'text-purple-400' },
+        { msg: 'Mercury Reader: Test suite completed. All green.', color: 'text-emerald-400 font-bold' }
+      ];
+
+      logs.forEach((log, idx) => {
+        setTimeout(() => {
+          const div = document.createElement('div');
+          div.className = log.color;
+          div.innerText = "> " + log.msg;
+          consoleNode.appendChild(div);
+          // Auto-scroll console
+          consoleNode.scrollTop = consoleNode.scrollHeight;
+        }, (idx + 1) * 350);
+      });
+    }
+
+    // AI Sandbox Engine with real-time responsive data bindings
+    function setSandboxPreset(preset) {
+      // Reset active button styling
+      ['raw', 'rag', 'rerank', 'production'].forEach(p => {
+        const btn = document.getElementById('sandbox-btn-' + p);
+        if (btn) btn.className = "w-full p-3 text-left text-xs rounded-xl border border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700 transition-all";
+      });
+
+      const activeBtn = document.getElementById('sandbox-btn-' + preset);
+      const explainText = document.getElementById('sandbox-explainer-text');
+
+      // Metric elements
+      const accVal = document.getElementById('val-accuracy');
+      const accBar = document.getElementById('bar-accuracy');
+      const latVal = document.getElementById('val-latency');
+      const latBar = document.getElementById('bar-latency');
+      const costVal = document.getElementById('val-cost');
+      const costBar = document.getElementById('bar-cost');
+      const halVal = document.getElementById('val-hallucination');
+      const halBar = document.getElementById('bar-hallucination');
+
+      if (preset === 'raw') {
+        activeBtn.className = "w-full p-3 text-left text-xs rounded-xl border border-red-500/50 bg-red-500/10 text-red-300 transition-all";
+        accVal.innerText = "31.9%";
+        accBar.style.width = "31.9%";
+        latVal.innerText = "1500ms";
+        latBar.style.width = "37.5%";
+        costVal.innerText = "$0.015";
+        costBar.style.width = "15%";
+        halVal.innerText = "38.5%";
+        halBar.style.width = "38.5%";
+
+        explainText.innerHTML = `
+          <span class="text-red-400 font-semibold flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-red-400 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+            <span>不加任何业务干预，虽然首屏极速（TTFT 仅1.5s），成本极低，但面对 3C 复杂硬件兼容，大模型直接产生旧参数幻觉（38.5%），极客体验较差。</span>
+          </span>`;
+      } else if (preset === 'rag') {
+        activeBtn.className = "w-full p-3 text-left text-xs rounded-xl border border-yellow-500/50 bg-yellow-500/10 text-yellow-300 transition-all";
+        accVal.innerText = "62.4%";
+        accBar.style.width = "62.4%";
+        latVal.innerText = "2200ms";
+        latBar.style.width = "55%";
+        costVal.innerText = "$0.035";
+        costBar.style.width = "35%";
+        halVal.innerText = "18.2%";
+        halBar.style.width = "18.2%";
+
+        explainText.innerHTML = `
+          <span class="text-yellow-400 font-semibold flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+            <span>引入基础知识库切片 RAG 后，幻觉率下降到 18.2%，但由于切片未经过精细化筛选，多余切片直接引发上下文干扰，首字延迟开始攀升。</span>
+          </span>`;
+      } else if (preset === 'rerank') {
+        activeBtn.className = "w-full p-3 text-left text-xs rounded-xl border border-cyan-500/50 bg-cyan-500/10 text-cyan-300 transition-all";
+        accVal.innerText = "84.6%";
+        accBar.style.width = "84.6%";
+        latVal.innerText = "3100ms";
+        latBar.style.width = "77.5%";
+        costVal.innerText = "$0.048";
+        costBar.style.width = "48%";
+        halVal.innerText = "5.4%";
+        halBar.style.width = "5.4%";
+
+        explainText.innerHTML = `
+          <span class="text-cyan-400 font-semibold flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+            <span>增加了 Rerank 过滤引擎并配合 Few-Shot 对格式进行规范约束。幻觉率被强压至 5.4%，准确率大涨，但多次大模型调用与长上下文导致了 3.1 秒的高延迟。</span>
+          </span>`;
+      } else if (preset === 'production') {
+        activeBtn.className = "w-full p-3 text-left text-xs rounded-xl border border-emerald-500/50 bg-emerald-500/10 text-emerald-300 transition-all";
+        accVal.innerText = "94.7%";
+        accBar.style.width = "94.7%";
+        latVal.innerText = "1800ms";
+        latBar.style.width = "45%";
+        costVal.innerText = "$0.038";
+        costBar.style.width = "38%";
+        halVal.innerText = "1.1%";
+        halBar.style.width = "1.1%";
+
+        explainText.innerHTML = `
+          <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 010-5H6M18 9h1.5a2.5 2.5 0 000-5H18M4 22h16M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34M12 2a7 7 0 00-7 7c0 3.18 2.12 5.86 5 6.71V2a7 7 0 002 0z" /></svg>
+            <span>工业生产级完美流：前置意图判断，通用策略和政策直接调取本地轻量缓存，复杂产品兼容问题启用混合检索增强，延迟缩减至 1.8 秒，事实准确率至 94.7%。</span>
+          </span>`;
+      }
+    }
+
+    // Initialize the Node Configuration to render step 3 classifier on launch
+    window.onload = function() {
+      selectNode('router');
+    };
+  </script>
+
+</body>
+</html>
