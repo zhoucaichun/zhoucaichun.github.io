@@ -24,6 +24,62 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .portfolio-cover {
+        padding: 1rem;
+        border-radius: 1.25rem;
+        overflow: hidden;
+      }
+      .portfolio-cover-actions {
+        position: static !important;
+        padding: 0 !important;
+        margin-bottom: 1rem;
+      }
+      .portfolio-kicker {
+        display: inline-flex !important;
+        flex-wrap: wrap;
+        max-width: 100%;
+      }
+      .portfolio-cover-title {
+        font-size: 1.875rem;
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+      }
+      .portfolio-metric-heading {
+        align-items: flex-start;
+        line-height: 1.45;
+        letter-spacing: .04em;
+      }
+      .portfolio-metric-heading span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .portfolio-metric-card {
+        padding: .875rem;
+      }
+      .portfolio-metric-card > .flex {
+        align-items: flex-start;
+        gap: .5rem;
+      }
+      .metric-badge {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .pipeline-shell {
+        margin-left: -.75rem;
+        margin-right: -.75rem;
+        padding-left: .75rem;
+        padding-right: .75rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+      .pipeline-frame {
+        min-width: 720px;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500/30 selection:text-emerald-300 relative overflow-x-hidden">
@@ -408,8 +464,8 @@
     <div id="tab-shoppilot" class="tab-content hidden space-y-6">
       
       <!-- Cover Banner -->
-      <div class="bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-900 border border-slate-800 rounded-3xl p-6 relative">
-        <div class="absolute top-0 right-0 p-6 flex flex-wrap gap-2">
+      <div class="portfolio-cover bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-900 border border-slate-800 rounded-3xl p-6 relative">
+        <div class="portfolio-cover-actions absolute top-0 right-0 p-6 flex flex-wrap gap-2">
           <a 
             href="https://shoppilot-3c.vercel.app" 
             target="_blank" 
@@ -421,11 +477,11 @@
           </a>
         </div>
         
-        <span class="flex items-center gap-1.5 text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full px-2.5 py-1 uppercase font-bold tracking-wider mb-3 inline-block">
+        <span class="portfolio-kicker flex items-center gap-1.5 text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full px-2.5 py-1 uppercase font-bold tracking-wider mb-3 inline-block">
           <Icons.ShoppingCart class="w-3 h-3" />
           <span>Dify Workflow + RAG 实战项目</span>
         </span>
-        <h2 class="text-3xl font-extrabold text-white mb-2">
+        <h2 class="portfolio-cover-title text-3xl font-extrabold text-white mb-2">
           ShopPilot 3C ｜ 跨境 3C 客服导购 Copilot
         </h2>
         <p class="text-slate-400 text-sm max-w-3xl leading-relaxed">
@@ -435,16 +491,16 @@
 
       <!-- A/B TEST MATRIX -->
       <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
-        <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 flex items-center gap-2">
+        <h3 class="portfolio-metric-heading text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 flex items-center gap-2">
           <Icons.TrendingUp class="w-5 h-5 text-emerald-400" />
           <span>优化前后 A/B 核心指标对战看板 (A/B Testing Baseline Matrix)</span>
         </h3>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800/80">
+          <div class="portfolio-metric-card bg-slate-950 p-4 rounded-2xl border border-slate-800/80">
             <div class="flex justify-between items-center mb-3">
               <span class="text-xs font-bold text-slate-300">1. 核心测试集准确率</span>
-              <span class="text-[10px] font-black text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+              <span class="metric-badge text-[10px] font-black text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
                 +62.8% 净提升
               </span>
             </div>
@@ -466,10 +522,10 @@
             </div>
           </div>
 
-          <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800/80">
+          <div class="portfolio-metric-card bg-slate-950 p-4 rounded-2xl border border-slate-800/80">
             <div class="flex justify-between items-center mb-3">
               <span class="text-xs font-bold text-slate-300">2. Badcase 平均回归评分</span>
-              <span class="text-[10px] font-black text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+              <span class="metric-badge text-[10px] font-black text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
                 +6.00 提分
               </span>
             </div>
@@ -491,10 +547,10 @@
             </div>
           </div>
 
-          <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800/80">
+          <div class="portfolio-metric-card bg-slate-950 p-4 rounded-2xl border border-slate-800/80">
             <div class="flex justify-between items-center mb-3">
               <span class="text-xs font-bold text-slate-300">3. 高危控诉漏底率</span>
-              <span class="text-[10px] font-black text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+              <span class="metric-badge text-[10px] font-black text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
                 -65.8% 强力降噪
               </span>
             </div>
@@ -519,9 +575,9 @@
       </div>
 
       <!-- PREMIUM MACBOOK PRO 100% COMPLETED PIPELINE SCREENSHOT -->
-      <div class="w-full max-w-4xl mx-auto py-8 px-4 relative select-none">
+      <div class="pipeline-shell w-full max-w-4xl mx-auto py-8 px-4 relative select-none">
         <div class="absolute top-10 left-12 right-12 bottom-16 bg-gradient-to-tr from-emerald-500/10 via-cyan-500/10 to-purple-500/15 rounded-3xl blur-3xl opacity-80"></div>
-        <div class="relative mx-auto border-4 border-slate-700 bg-slate-900 rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
+        <div class="pipeline-frame relative mx-auto border-4 border-slate-700 bg-slate-900 rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
           <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/[0.03] to-white/0 pointer-events-none z-30"></div>
           <div class="absolute top-0 inset-x-0 h-4 bg-slate-900 flex items-center justify-center z-40">
             <div class="w-1.5 h-1.5 rounded-full bg-slate-950 border border-slate-800/40"></div>
